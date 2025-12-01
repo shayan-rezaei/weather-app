@@ -1,0 +1,118 @@
+<div class="container my-5">
+  <div class="card shadow-lg border-0">
+    <div class="card-body p-4">
+      <h1 class="text-center mb-4">
+        <span class="text-primary">🌤️ Weather Finder</span>
+      </h1>
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+          <div class="input-group input-group-lg">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Enter city name..."
+              [(ngModel)]="title"
+              (keyup.enter)="updateTitle(title())"
+            />
+            <button class="btn btn-primary" (click)="updateTitle(title())">
+              <span class="me-2"></span> Search
+            </button>
+          </div>
+        </div>
+      </div>
+      @if (data() === null) {
+      <div class="text-center py-5">
+        <h1 class="display-1">🌍</h1>
+        <h3 class="text-muted">Search for a city</h3>
+        <p class="text-muted">Get real-time weather information</p>
+      </div>
+      } @else if (data()) {
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border-0 bg-primary text-white h-100">
+            <div class="card-body p-4 text-center">
+              <h2 class="mb-3">
+                <span class="me-2">📍</span>
+                {{ data()!.name }}, {{ data()!.sys.country }}
+              </h2>
+              <div class="display-1 my-4">{{ data()!.main.temp }}°C</div>
+              <h4 class="text-capitalize mb-3">
+                {{ data()!.weather[0].description }}
+              </h4>
+              <div class="d-flex justify-content-around mt-4">
+                <div>
+                  <div class="fs-4">{{ data()!.main.temp_min }}°</div>
+                  <small>Min</small>
+                </div>
+                <div>
+                  <div class="fs-4">{{ data()!.main.temp_max }}°</div>
+                  <small>Max</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light h-100">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-4">Weather Details</h5>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                      <div class="fs-5 mb-1">💨</div>
+                      <div class="fw-bold">{{ data()!.wind.speed }} m/s</div>
+                      <small class="text-muted">Wind Speed</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                      <div class="fs-5 mb-1">💧</div>
+                      <div class="fw-bold">{{ data()!.main.humidity }}%</div>
+                      <small class="text-muted">Humidity</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                      <div class="fs-5 mb-1">🌡️</div>
+                      <div class="fw-bold">{{ data()!.main.feels_like }}°C</div>
+                      <small class="text-muted">Feels Like</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                      <div class="fs-5 mb-1">📊</div>
+                      <div class="fw-bold">{{ data()!.main.pressure }} hPa</div>
+                      <small class="text-muted">Pressure</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                  <span class="text-muted">Visibility</span>
+                  <span class="fw-bold">{{ data()!.visibility / 1000 }} km</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                  <span class="text-muted">Cloudiness</span>
+                  <span class="fw-bold">{{ data()!.clouds.all }}%</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                  <span class="text-muted">Coordinates</span>
+                  <span class="fw-bold"> {{ data()!.coord.lat }}°, {{ data()!.coord.lon }}° </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
